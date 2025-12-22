@@ -36,6 +36,7 @@ def generate(req: LlmGenerateRequest):
     If there the model is not yet ready, wait until it is
     """
     try:
+        logger.info(f"Received generate request for model '{req.model}' with prompt: {req.prompt}")
         llm_service = model_helper.get_llmservice(req.model)
         if llm_service.get_status() == LlmStatus.IDLE:
             logger.info(f"Prompt requested, but model '{req.model}' is not started yet -> starting model")
