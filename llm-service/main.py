@@ -36,13 +36,20 @@ def generate(req: LlmGenerateRequest):
     If there the model is not yet ready, wait until it is
     """
     try:
-        logger.info(f"Received generate request for model '{req.model}' with prompt: {req.prompt}")
+        logger.info(f"Received generate request for model '{req.model}' with prompt '{req.prompt}' and images '{req.images}'")
         llm_service = model_helper.get_llmservice(req.model)
         if llm_service.get_status() == LlmStatus.IDLE:
             logger.info(f"Prompt requested, but model '{req.model}' is not started yet -> starting model")
             llm_service.start_model()
         llm_service.await_readiness(timeout=300)
-        response = llm_service.prompt_llm(req.prompt)
+        if req.images == None:
+            response = llm_service.prompt_llm(req.prompt)
+        else:
+            response = {
+                "prompt": req.prompt,
+                "images": req.images,
+                "options": req.options
+            }
         return {"response": response}
     except Exception as e:
         raise HTTPException(500, str(e))
