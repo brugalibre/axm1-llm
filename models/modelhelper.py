@@ -61,6 +61,11 @@ class ModelHelper():
     def get_model_descriptors(self):
         return list(self.model_descriptors)
 
+    def has_llmservice(self, model_name: str) -> bool:
+        if model_name in self.name_to_llm_services:
+            return True
+        return False
+
     def get_llmservice(self, model_name: str) -> LlmService:
         if model_name in self.name_to_llm_services:
             return self.name_to_llm_services[model_name]

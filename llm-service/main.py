@@ -86,9 +86,8 @@ async def list_models():
 async def show_model(req: ShowRequest):
     """
     Mimics: POST /api/show
-    Used by Frigate to check if model exists
+    Used to check if model exists
     """
-    if req.name not in model_helper.get_model_descriptors():
-        return {"error": f"model '{req.name}' not found"}
-
-    return "ok"
+    if model_helper.has_llmservice(req.name):
+        return "ok"
+    return {"error": f"model '{req.name}' not found"}
